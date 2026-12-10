@@ -16,7 +16,7 @@
     "@play-together/security": "workspace:*",
     "convex": "1.45.0",
     "redis": "^6.2.1",
-    "ws": "8.21.3"
+    "ws": "8.23.0"
   },
   "devDependencies": {
     "@types/node": "26.4.0",
