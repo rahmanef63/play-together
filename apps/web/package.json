@@ -11,7 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@convex-dev/auth": "0.0.95",
+    "@convex-dev/auth": "0.0.100",
     "@fontsource/barlow-condensed": "5.3.0",
     "@juggle/resize-observer": "3.4.0",
     "@play-together/browser-runtime": "workspace:*",
