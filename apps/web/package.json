@@ -17,7 +17,7 @@
     "@play-together/browser-runtime": "workspace:*",
     "@play-together/contracts": "workspace:*",
     "@play-together/game-sdk": "workspace:*",
-    "convex": "1.45.0",
+    "convex": "1.48.0",
     "core-js": "3.50.0",
     "jsqr": "1.4.0",
     "qrcode": "1.5.4",
