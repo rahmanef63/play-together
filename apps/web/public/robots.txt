@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /room/
+Disallow: /play/
+Disallow: /device
+Disallow: /ops
+Disallow: /api/
+Disallow: /embed
+Disallow: /healthz
+Disallow: /game-frame.html
+
+Sitemap: https://game.rahmanef.com/sitemap.xml

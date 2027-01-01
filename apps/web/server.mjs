@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import { embedContentSecurityPolicy, isEmbedPath } from "./embed-policy.mjs";
 import { sendMediaFile } from "./media-response.mjs";
 import { handleRuntimeApi } from "./runtime-api.mjs";
+import { isPrivateSeoPath } from "./seo-policy.mjs";
 
 const defaultShellCsp =
   "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https: wss: http: ws:; img-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
@@ -21,10 +22,12 @@ const types = {
   ".map": "application/json; charset=utf-8",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".txt": "text/plain; charset=utf-8",
   ".webmanifest": "application/manifest+json; charset=utf-8",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
   ".woff": "font/woff",
+  ".xml": "application/xml; charset=utf-8",
 };
 
 export function createWebServer(options = {}) {
@@ -77,6 +80,7 @@ async function handleRequest(request, response, context) {
     );
     return;
   }
+  const noindex = isPrivateSeoPath(decodedPath);
 
   try {
     const info = await stat(candidate);
@@ -114,6 +118,7 @@ async function handleRequest(request, response, context) {
     isPublicAsset: isPublicAsset || isEngineVendor,
     shellCsp: context.shellCsp,
     isEmbed: isEmbedPath(decodedPath),
+    noindex,
   });
   if (extname(candidate) === ".mp4") return sendMediaFile(request, response, candidate);
   response.writeHead(200);
@@ -139,8 +144,9 @@ function sendHeaders(
   response,
   contentType,
   cacheControl,
-  { isGameFrame, isPublicAsset, shellCsp, isEmbed = false },
+  { isGameFrame, isPublicAsset, shellCsp, isEmbed = false, noindex = false },
 ) {
+  if (noindex) response.setHeader("x-robots-tag", "noindex, nofollow");
   response.setHeader("content-type", contentType);
   response.setHeader("cache-control", cacheControl);
   const policy = isGameFrame ? gameFrameCsp : shellCsp;
