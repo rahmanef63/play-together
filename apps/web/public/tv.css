@@ -52,6 +52,17 @@ body {
   display: block;
   color: #b9c4d9;
 }
+.seo-summary {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 .boot-panel {
   padding: 36px;
   max-width: 720px;

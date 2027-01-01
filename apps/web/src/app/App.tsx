@@ -10,6 +10,7 @@ import { MobileAccountMenu } from "../shared/MobileAccountMenu";
 import { currentPath, navigate } from "../shared/navigation";
 import { PwaUpdateToast } from "../shared/PwaUpdateToast";
 import { RouteSkeleton } from "../shared/Skeleton";
+import { syncRouteRobots } from "../shared/seo";
 import type { CurrentUser } from "../shared/types";
 
 const DeviceApprovalPage = lazy(() =>
@@ -48,6 +49,10 @@ export function App() {
     window.addEventListener("popstate", onPath);
     return () => window.removeEventListener("popstate", onPath);
   }, []);
+
+  useEffect(() => {
+    syncRouteRobots(path);
+  }, [path]);
 
   useEffect(() => {
     if (!isLoading && (!isAuthenticated || user !== undefined)) notifyEmbedReady();
