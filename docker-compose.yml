@@ -2,7 +2,7 @@ name: ${COMPOSE_PROJECT_NAME:-play-together}
 
 services:
   convex-backend:
-    image: ghcr.io/get-convex/convex-backend@sha256:1f2044e3eac463ac78973b136c0baf72d4ada602611d853d6f99f280e29e0a98
+    image: ghcr.io/convex/convex-backend@sha256:1f2044e3eac463ac78973b136c0baf72d4ada602611d853d6f99f280e29e0a98
     expose: ["3210", "3211"]
     volumes:
       - convex_data:/convex/data
@@ -26,7 +26,7 @@ services:
 
   convex-dashboard:
     profiles: ["admin"]
-    image: ghcr.io/get-convex/convex-dashboard@sha256:284a2638e0c1a4ec0c2327d8219776f3a426ca5824b81686ae4d9454dc0ce8ed
+    image: ghcr.io/convex/convex-dashboard@sha256:284a2638e0c1a4ec0c2327d8219776f3a426ca5824b81686ae4d9454dc0ce8ed
     expose: ["6791"]
     environment:
       NEXT_PUBLIC_DEPLOYMENT_URL: ${CONVEX_CLOUD_ORIGIN:?Set the public Convex API origin}
